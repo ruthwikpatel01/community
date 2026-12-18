@@ -1,0 +1,14 @@
+{
+  "name": "farmconnect",
+  "version": "8.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FarmConnect agricultural community and direct farmer-to-consumer marketplace",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "start": "node scripts/build-local.mjs && node scripts/local-server.mjs",
+    "dev": "npm start",
+    "build": "node scripts/build-local.mjs",
+    "check": "node scripts/validate-artifact.mjs"
+  }
+}
