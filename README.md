@@ -43,6 +43,7 @@ Use the Farmer Login or Consumer Login buttons, then choose the respective demo 
 - `scripts/validate-artifact.mjs`: build validation
 - `data/farmconnect.sqlite`: created automatically on first local start
 - `dist/`: generated output, created by the build; not included in the ZIP
+- `public/`: generated static output for Vercel; not included in the ZIP
 
 ## Local storage and features
 
@@ -51,6 +52,10 @@ The local server binds to 127.0.0.1 only and stores demo data in SQLite. Its fix
 The local application includes the crop marketplace, separate farmer and consumer demo login, enquiries, crop guide, business tools, community tools, language selection and theme settings. Weather needs internet access; mandi reference prices are manually entered. Payment methods can be recorded, but an online payment service is not integrated. The images are illustrative AI-generated crop references and not verified photographs of individual harvests.
 
 The ZIP excludes private hosted user data, Git credentials, the Git repository, and generated build artifacts. The original hosting manifest is retained for reference; running npm start does not deploy or edit the published Site.
+
+## Deploy a static demo to Vercel
+
+The build produces a static site in `public/`, which Vercel serves using `vercel.json`. This deployment uses browser-local demo data; the authenticated cloud API in `worker/` requires the original hosting platform and is not included in this static Vercel demo.
 
 ## Other commands
 

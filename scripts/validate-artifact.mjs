@@ -6,10 +6,12 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const projectRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const workerPath = resolve(projectRoot, "dist/server/index.js");
 const manifestPath = resolve(projectRoot, "dist/.openai/hosting.json");
+const publicIndexPath = resolve(projectRoot, "public/index.html");
 
-const [source, manifest] = await Promise.all([
+const [source, manifest, publicIndex] = await Promise.all([
   readFile(workerPath, "utf8"),
   readFile(manifestPath, "utf8"),
+  readFile(publicIndexPath, "utf8"),
 ]);
 JSON.parse(manifest);
 
@@ -22,4 +24,13 @@ assert.equal(
   `${pathToFileURL(workerPath)} must export default.fetch`,
 );
 
-console.log("Artifact is valid ESM and exports default.fetch");
+const revision = publicIndex.match(/\/release-([a-f0-9]{12})\/style\.css/)?.[1];
+assert.ok(revision, "Static output must reference a revisioned stylesheet");
+assert.doesNotMatch(publicIndex, /__FC_ASSET_REVISION__/);
+await Promise.all([
+  readFile(resolve(projectRoot, `public/release-${revision}/style.css`)),
+  readFile(resolve(projectRoot, `public/release-${revision}/crops.js`)),
+  readFile(resolve(projectRoot, "public/assets/hero.webp")),
+]);
+
+console.log("Worker artifact and Vercel static output are valid");
